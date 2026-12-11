@@ -75,7 +75,7 @@ body{overflow-x:hidden;}
   transition:opacity .22s ease;
 }
 .ann-fixed.swap{opacity:0;}
-.af{position:absolute;top:0;display:flex;white-space:nowrap;}
+.af{position:absolute;top:0;display:flex;white-space:nowrap;transform:translateY(-50%);} /* midten av teksten på midtlinjen */
 .af-left{left:var(--edge);}
 .af-left .af-index{width:140px;}
 .af-right{right:var(--edge);gap:var(--s7);}
@@ -136,6 +136,7 @@ body{overflow-x:hidden;}
 @media (max-width:767px){
   :root{--img-w:calc(100vw - 2*var(--edge));--gap:var(--s7);}
   .ann-fixed{top:auto;bottom:var(--s5);transform:none;}
+  .af{transform:none;}
   .af-left .af-index{width:auto;margin-right:var(--s5);}
   .af-right{gap:var(--s4);}
 
