@@ -5,22 +5,41 @@ Statisk nettside for WH FORM — norsk produksjonsverksted for gravsteiner og mo
 ## Struktur
 
 ```
-wh-form-site/
+wh-form/
 ├── index.html        # ARBEIDER (forside) — bildestrøm
 ├── prosess.html      # PROSESS — landskapsvideo dratt til høyre kant
 ├── om.html           # OM — tekst om WH FORM + kontakt
 ├── style.css         # Felles stil for alle tre sider
-├── images/           # Gravsteinsrender
-│   ├── 01-kirke.png  ✓ inkludert
-│   ├── 02-over.png   ← må legges til
-│   ├── 03-kors.png   ← må legges til
-│   ├── 04-himmel.png ← må legges til
-│   ├── 05-oval.png   ← må legges til
-│   └── 06-skraa.png  ← må legges til
-├── video/            # Prosessvideoer (opprett mappen, se under)
+├── prosjekter/       # Én mappe per gravstein
+│   ├── 2026_Kirke/
+│   │   ├── info.json # tittel, materiale (kategori), år, rekkefølge, alt-tekst
+│   │   ├── kirke.webp  ← vises på siden
+│   │   └── kirke.png   ← original
+│   └── …
+├── scripts/
+│   └── generate_prosjekter.py   # bygger bildestrømmen fra prosjekter/
+├── .github/workflows/generate-prosjekter.yml
 ├── .nojekyll         # Lar GitHub Pages servere filene som de er
 └── README.md
 ```
+
+## Ny stein
+
+Legg en ny mappe i `prosjekter/` med bildet og en `info.json`, for eksempel fra AW-appen. Når endringen pushes, kjører GitHub Action-en `scripts/generate_prosjekter.py`. Den lager WebP-versjon av bildet hvis den mangler, og oppdaterer `<section class="project">`-linjene og JSON-LD-blokken i `index.html` og bildelista i `sitemap.xml`. Resten av filene røres ikke.
+
+```json
+{
+  "tittel": "Bue",
+  "kategori": "Rød granitt",
+  "år": 2026,
+  "rekkefølge": 7,
+  "bilder_first": "Bue.webp",
+  "alt": "Gravstein Bue i rød granitt. WH FORM",
+  "beskrivelse": "Gravstein «Bue» i rød granitt"
+}
+```
+
+`rekkefølge` bestemmer plassen i bildestrømmen. En stein uten tall havner sist. `"skjult": true` tar en stein av siden uten å slette mappen. Skriptet kan også kjøres lokalt med `python3 scripts/generate_prosjekter.py` (krever Pillow).
 
 ## Sider
 
