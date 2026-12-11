@@ -12,10 +12,11 @@ wh-form/
 ├── style.css         # Felles stil for alle tre sider
 ├── prosjekter/       # Én mappe per gravstein
 │   ├── 2026_Kirke/
-│   │   ├── info.json # tittel, materiale (kategori), år, rekkefølge, alt-tekst
+│   │   ├── info.json # navn (tittel), materiale (kategori), år, rekkefølge, alt-tekst
 │   │   ├── kirke.webp  ← vises på siden
 │   │   └── kirke.png   ← original
 │   └── …
+│   └── felt.json     # feltene AW-appen spør om for en ny stein
 ├── scripts/
 │   └── generate_prosjekter.py   # bygger bildestrømmen fra prosjekter/
 ├── .github/workflows/generate-prosjekter.yml

@@ -1,0 +1,21 @@
+{
+  "beskrivelse": "Feltene AW-appen spør om når du legger til en stein. De tilsvarer det som vises på wh-form.com.",
+  "felt": [
+    {
+      "k": "tittel",
+      "label": "Navn",
+      "req": true,
+      "ph": "Bue"
+    },
+    {
+      "k": "kategori",
+      "label": "Materiale",
+      "ph": "Rød granitt"
+    },
+    {
+      "k": "år",
+      "label": "År",
+      "type": "number"
+    }
+  ]
+}
